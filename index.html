@@ -41,7 +41,7 @@ button + button { margin-top: 8px; background: var(--card); color: var(--ink); }
 const who = location.hostname.split('.')[0], repo = location.pathname.split('/')[1];
 // Свежий адрес бот кладёт в ветку adres. Первый источник свежее, второй запасной: у первого бывает предел запросов.
 const SOURCES = [`https://api.github.com/repos/${who}/${repo}/contents/adres.txt?ref=adres`, `https://raw.githubusercontent.com/${who}/${repo}/adres/adres.txt`];
-const GOOD = /^https:\/\/[a-z0-9-]+\.lhr\.life$/; // на чужие адреса не переводим: вместе с человеком едет его пропуск
+const GOOD = /^https:\/\/([a-z0-9-]+\.)+lhr\.life$/; // на чужие адреса не переводим: вместе с человеком едет его пропуск
 const $ = (id) => document.getElementById(id), hash = location.hash, tg = new URLSearchParams(hash.slice(1));
 try { const c = JSON.parse(tg.get('tgWebAppThemeParams')).bg_color, n = parseInt(c.slice(1), 16); document.documentElement.classList.toggle('dark', ((n >> 16) * 3 + (n >> 8 & 255) * 6 + (n & 255)) / 10 < 128); } catch { document.documentElement.classList.toggle('dark', matchMedia('(prefers-color-scheme: dark)').matches); }
 const s = Object.assign(document.createElement('script'), { src: 'https://telegram.org/js/telegram-web-app.js', async: true, onload() { const w = window.Telegram?.WebApp; w?.ready(); w?.expand(); if (w?.initData) { $('chat').hidden = false; $('chat').onclick = () => w.close(); } } }); document.head.append(s);
